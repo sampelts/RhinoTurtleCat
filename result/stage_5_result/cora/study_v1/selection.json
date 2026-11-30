@@ -1,0 +1,5 @@
+{
+  "selected_configuration": "depth3",
+  "criterion": "minimum validation cross-entropy; earliest epoch on tie; plan order on configuration tie",
+  "test_evaluation_started": false
+}

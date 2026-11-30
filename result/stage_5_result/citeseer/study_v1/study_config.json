@@ -1,0 +1,75 @@
+{
+  "dataset": "citeseer",
+  "epochs": 200,
+  "split_seed": 42,
+  "training_seed": 42,
+  "device": "cpu",
+  "threads": 1,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay": 0.0005,
+  "weight_decay_scope": "all parameters",
+  "initialization": "Xavier uniform weights; zero bias",
+  "selection_rule": "minimum validation cross-entropy; earliest epoch on tie; plan order on configuration tie",
+  "protocol": "transductive: all features and edges visible; optimization uses training labels only",
+  "preprocessing": "unchanged team loader: row-normalized features, binary undirected edges, one self-loop, symmetric degree normalization",
+  "variants": [
+    {
+      "name": "baseline",
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.5
+    },
+    {
+      "name": "width32",
+      "hidden_sizes": [
+        32
+      ],
+      "dropout": 0.5
+    },
+    {
+      "name": "depth3",
+      "hidden_sizes": [
+        16,
+        16
+      ],
+      "dropout": 0.5
+    },
+    {
+      "name": "no_dropout",
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.0
+    }
+  ],
+  "classes": [
+    "AI",
+    "Agents",
+    "DB",
+    "HCI",
+    "IR",
+    "ML"
+  ],
+  "nodes": 3312,
+  "input_features": 3703,
+  "normalized_adjacency_nnz": 12384,
+  "split_sizes": {
+    "idx_train": 120,
+    "idx_test": 1200,
+    "idx_val": 500
+  },
+  "data_sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  },
+  "versions": {
+    "python": "3.14.3",
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}
