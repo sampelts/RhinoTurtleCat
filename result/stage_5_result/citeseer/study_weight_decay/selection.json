@@ -1,0 +1,5 @@
+{
+  "selected_configuration": "wd_5e-5",
+  "criterion": "minimum validation cross-entropy; earliest epoch on tie; plan order on configuration tie",
+  "test_evaluation_started": false
+}

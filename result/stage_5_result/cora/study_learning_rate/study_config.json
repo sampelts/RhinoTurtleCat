@@ -1,0 +1,84 @@
+{
+  "dataset": "cora",
+  "study": "learning_rate",
+  "epochs": 200,
+  "split_seed": 42,
+  "training_seed": 42,
+  "device": "cpu",
+  "threads": 1,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay": 0.0005,
+  "weight_decay_scope": "all parameters",
+  "initialization": "Xavier uniform weights; zero bias",
+  "selection_rule": "minimum validation cross-entropy; earliest epoch on tie; plan order on configuration tie",
+  "protocol": "transductive: all features and edges visible; optimization uses training labels only",
+  "preprocessing": "unchanged team loader: row-normalized features, binary undirected edges, one self-loop, symmetric degree normalization",
+  "variants": [
+    {
+      "name": "baseline",
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.5,
+      "learning_rate": 0.01,
+      "weight_decay": 0.0005
+    },
+    {
+      "name": "lr_0.001",
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.5,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0005
+    },
+    {
+      "name": "lr_0.005",
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.5,
+      "learning_rate": 0.005,
+      "weight_decay": 0.0005
+    },
+    {
+      "name": "lr_0.05",
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.5,
+      "learning_rate": 0.05,
+      "weight_decay": 0.0005
+    }
+  ],
+  "classes": [
+    "Case_Based",
+    "Genetic_Algorithms",
+    "Neural_Networks",
+    "Probabilistic_Methods",
+    "Reinforcement_Learning",
+    "Rule_Learning",
+    "Theory"
+  ],
+  "nodes": 2708,
+  "input_features": 1433,
+  "normalized_adjacency_nnz": 13264,
+  "split_sizes": {
+    "idx_train": 140,
+    "idx_test": 1050,
+    "idx_val": 500
+  },
+  "data_sha256": {
+    "node": "b8ebed0fd45e53995abafd1b70cf6a9fcc8f86abc5826d69b97fe6ca46e9c8ee",
+    "link": "ec1a372391b7f0f60a6aff0084e8abd8f19f0faa7e1f2441a41c492042d5945e"
+  },
+  "versions": {
+    "python": "3.13.9",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}

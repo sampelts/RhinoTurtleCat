@@ -1,0 +1,55 @@
+{
+  "selected_configuration": "wd_5e-5",
+  "results": [
+    {
+      "configuration": "baseline",
+      "selected_by_validation": false,
+      "parameters": 59366,
+      "selected_epoch": 187,
+      "validation_loss": 1.0805407762527466,
+      "validation_accuracy": 0.716,
+      "test_accuracy": 0.6675,
+      "test_macro_precision": 0.6660178850879023,
+      "test_macro_recall": 0.6675,
+      "test_macro_f1": 0.6621491506232089
+    },
+    {
+      "configuration": "wd_0",
+      "selected_by_validation": false,
+      "parameters": 59366,
+      "selected_epoch": 126,
+      "validation_loss": 1.048568606376648,
+      "validation_accuracy": 0.672,
+      "test_accuracy": 0.6383333333333333,
+      "test_macro_precision": 0.6382729362947462,
+      "test_macro_recall": 0.6383333333333334,
+      "test_macro_f1": 0.6366559669648024
+    },
+    {
+      "configuration": "wd_5e-5",
+      "selected_by_validation": true,
+      "parameters": 59366,
+      "selected_epoch": 173,
+      "validation_loss": 0.9976254105567932,
+      "validation_accuracy": 0.7,
+      "test_accuracy": 0.6466666666666666,
+      "test_macro_precision": 0.6468822462466911,
+      "test_macro_recall": 0.6466666666666667,
+      "test_macro_f1": 0.6415276328083159
+    },
+    {
+      "configuration": "wd_5e-3",
+      "selected_by_validation": false,
+      "parameters": 59366,
+      "selected_epoch": 193,
+      "validation_loss": 1.7325868606567383,
+      "validation_accuracy": 0.552,
+      "test_accuracy": 0.49333333333333335,
+      "test_macro_precision": 0.5238968083881401,
+      "test_macro_recall": 0.49333333333333335,
+      "test_macro_f1": 0.49099749857152003
+    }
+  ],
+  "elapsed_seconds": 100.5843956170138,
+  "limitation": "Single split and initialization seed; no uncertainty estimate. Test scores are descriptive, not used to tune."
+}
