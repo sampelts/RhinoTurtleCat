@@ -1,0 +1,55 @@
+{
+  "selected_configuration": "no_dropout",
+  "results": [
+    {
+      "configuration": "baseline",
+      "selected_by_validation": false,
+      "parameters": 8067,
+      "selected_epoch": 192,
+      "validation_loss": 0.5588368773460388,
+      "validation_accuracy": 0.782,
+      "test_accuracy": 0.7566666666666667,
+      "test_macro_precision": 0.7643211371463235,
+      "test_macro_recall": 0.7566666666666667,
+      "test_macro_f1": 0.7542215414131057
+    },
+    {
+      "configuration": "width32",
+      "selected_by_validation": false,
+      "parameters": 16131,
+      "selected_epoch": 176,
+      "validation_loss": 0.5451805591583252,
+      "validation_accuracy": 0.774,
+      "test_accuracy": 0.7433333333333333,
+      "test_macro_precision": 0.7476707749123408,
+      "test_macro_recall": 0.7433333333333333,
+      "test_macro_f1": 0.7403150597197604
+    },
+    {
+      "configuration": "depth3",
+      "selected_by_validation": false,
+      "parameters": 8339,
+      "selected_epoch": 72,
+      "validation_loss": 0.5741246938705444,
+      "validation_accuracy": 0.754,
+      "test_accuracy": 0.7183333333333334,
+      "test_macro_precision": 0.7199312796302229,
+      "test_macro_recall": 0.7183333333333334,
+      "test_macro_f1": 0.712722497628158
+    },
+    {
+      "configuration": "no_dropout",
+      "selected_by_validation": true,
+      "parameters": 8067,
+      "selected_epoch": 200,
+      "validation_loss": 0.5448970794677734,
+      "validation_accuracy": 0.774,
+      "test_accuracy": 0.7416666666666667,
+      "test_macro_precision": 0.7517044441201746,
+      "test_macro_recall": 0.7416666666666667,
+      "test_macro_f1": 0.7371216913469874
+    }
+  ],
+  "elapsed_seconds": 87.82626160501968,
+  "limitation": "Single split and initialization seed; no uncertainty estimate. Test scores are descriptive, not used to tune."
+}

@@ -2,7 +2,7 @@
 *.pyc
 
 # Course datasets and generated local files
-/data/stage_5_data/
+/data/
 /.cache/
 .DS_Store
 /result/stage_5_result/**/best.pt
