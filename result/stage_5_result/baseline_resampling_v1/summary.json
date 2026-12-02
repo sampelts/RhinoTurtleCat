@@ -1,0 +1,154 @@
+{
+  "datasets": {
+    "citeseer": {
+      "architecture": {
+        "hidden_sizes": [
+          16
+        ],
+        "dropout": 0.5
+      },
+      "control_accuracy": 0.6675,
+      "new_split_mean_accuracy": 0.6534166666666665,
+      "new_split_sample_std": 0.021247548878243178,
+      "new_split_standard_error": 0.006719064915100411,
+      "new_split_min_accuracy": 0.6075,
+      "new_split_max_accuracy": 0.6758333333333333,
+      "validation_selected_trial": {
+        "split_seed": 4,
+        "control": false,
+        "selected_by_validation": true,
+        "selected_epoch": 200,
+        "validation_loss": 1.0002180337905884,
+        "test_accuracy": 0.645,
+        "test_macro_precision": 0.6478810392604731,
+        "test_macro_recall": 0.6449999999999999,
+        "test_macro_f1": 0.6442061644276184
+      },
+      "all_trials": [
+        {
+          "split_seed": 42,
+          "control": true,
+          "selected_by_validation": false,
+          "selected_epoch": 187,
+          "validation_loss": 1.0805407762527466,
+          "test_accuracy": 0.6675,
+          "test_macro_precision": 0.6660178850879023,
+          "test_macro_recall": 0.6675,
+          "test_macro_f1": 0.6621491506232089
+        },
+        {
+          "split_seed": 0,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 200,
+          "validation_loss": 1.0551087856292725,
+          "test_accuracy": 0.6666666666666666,
+          "test_macro_precision": 0.6661880017953727,
+          "test_macro_recall": 0.6666666666666666,
+          "test_macro_f1": 0.6611946552168081
+        },
+        {
+          "split_seed": 1,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 200,
+          "validation_loss": 1.0276600122451782,
+          "test_accuracy": 0.6591666666666667,
+          "test_macro_precision": 0.6550751736375126,
+          "test_macro_recall": 0.6591666666666668,
+          "test_macro_f1": 0.6458891698166199
+        },
+        {
+          "split_seed": 2,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 197,
+          "validation_loss": 1.0396876335144043,
+          "test_accuracy": 0.6375,
+          "test_macro_precision": 0.6394924205135931,
+          "test_macro_recall": 0.6375000000000001,
+          "test_macro_f1": 0.6323015090923958
+        },
+        {
+          "split_seed": 3,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 200,
+          "validation_loss": 1.048939824104309,
+          "test_accuracy": 0.6741666666666667,
+          "test_macro_precision": 0.6763225617877863,
+          "test_macro_recall": 0.6741666666666667,
+          "test_macro_f1": 0.6698307157896268
+        },
+        {
+          "split_seed": 4,
+          "control": false,
+          "selected_by_validation": true,
+          "selected_epoch": 200,
+          "validation_loss": 1.0002180337905884,
+          "test_accuracy": 0.645,
+          "test_macro_precision": 0.6478810392604731,
+          "test_macro_recall": 0.6449999999999999,
+          "test_macro_f1": 0.6442061644276184
+        },
+        {
+          "split_seed": 5,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 191,
+          "validation_loss": 1.0995841026306152,
+          "test_accuracy": 0.6508333333333334,
+          "test_macro_precision": 0.641095403945832,
+          "test_macro_recall": 0.6508333333333333,
+          "test_macro_f1": 0.6378263947571949
+        },
+        {
+          "split_seed": 6,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 193,
+          "validation_loss": 1.0881205797195435,
+          "test_accuracy": 0.6758333333333333,
+          "test_macro_precision": 0.6710176027728362,
+          "test_macro_recall": 0.6758333333333333,
+          "test_macro_f1": 0.6690979568101366
+        },
+        {
+          "split_seed": 7,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 193,
+          "validation_loss": 1.16567862033844,
+          "test_accuracy": 0.6441666666666667,
+          "test_macro_precision": 0.6418928506956671,
+          "test_macro_recall": 0.6441666666666667,
+          "test_macro_f1": 0.6350948153815045
+        },
+        {
+          "split_seed": 8,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 199,
+          "validation_loss": 1.0442678928375244,
+          "test_accuracy": 0.6733333333333333,
+          "test_macro_precision": 0.6698049804094183,
+          "test_macro_recall": 0.6733333333333332,
+          "test_macro_f1": 0.6629576427105369
+        },
+        {
+          "split_seed": 9,
+          "control": false,
+          "selected_by_validation": false,
+          "selected_epoch": 197,
+          "validation_loss": 1.0437979698181152,
+          "test_accuracy": 0.6075,
+          "test_macro_precision": 0.6019101653577988,
+          "test_macro_recall": 0.6074999999999999,
+          "test_macro_f1": 0.5972071798221411
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 126.3409122498706,
+  "limitation": "One initialization per split; class-balanced course test sets differ from the paper. Original and follow-up test scores were already known; all scheduled split results are included."
+}

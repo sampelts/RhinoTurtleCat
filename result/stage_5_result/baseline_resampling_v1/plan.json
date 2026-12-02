@@ -1,0 +1,45 @@
+{
+  "datasets": {
+    "citeseer": {
+      "hidden_sizes": [
+        16
+      ],
+      "dropout": 0.5
+    }
+  },
+  "random_split_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "control_split_seed": 42,
+  "training_seed": 42,
+  "epochs": 200,
+  "learning_rate": 0.01,
+  "weight_decay": 0.0005,
+  "weight_decay_scope": "all",
+  "checkpoint_metric": "val_loss",
+  "checkpoint_rule": "earliest minimum validation cross-entropy in 200 epochs",
+  "architecture_policy": "Original width-16 dropout-.5 baseline, fixed before scoring this study",
+  "split_selection_rule": "minimum checkpoint validation loss among the ten predeclared new splits; seed order breaks ties",
+  "reporting_policy": "Report all ten trials, mean, sample SD, standard error, range, and a separately labeled validation-selected split; control seed 42 excluded from new-split aggregate",
+  "test_policy": "Freeze all checkpoints and the validation-selected split before scoring any new split's test nodes",
+  "reference_accuracy": {
+    "citeseer": 0.679,
+    "pubmed": 0.789
+  },
+  "protocol_note": "Professor recommends alternate train/test samples. Previous test results were already viewed; resampled sets can overlap them. These are follow-up experiments, not untouched holdouts.",
+  "versions": {
+    "torch": "2.14.1",
+    "numpy": "2.5.4"
+  },
+  "self_loop_weight": 1.0,
+  "baseline": true
+}

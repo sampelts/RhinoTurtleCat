@@ -51,3 +51,20 @@ python script/stage_5_script/script_verify_gcn.py result/stage_5_result/citeseer
 ```
 
 The model checks compare sparse calculations and gradients with a dense reference, check training-label masking and checkpoint restoration, and check known metrics. The study verifier checks data hashes, splits, selected epochs, checkpoint outputs, metrics, predictions and embeddings. It requires the local `best.pt` and `node_embeddings.npy` artifacts, which a clone does not include. Regenerate these by training into a fresh study directory and verify that directory instead.
+
+
+## CiteSeer node sampling follow-up
+
+Following the instructor's recommendation, the original width-16 baseline was evaluated on ten predeclared node splits (seeds 0-9), plus the original split seed 42 as a reproduction control. Training initialization stayed at seed 42. The existing loader and all class counts were unchanged: 120 training nodes (20 per class), 500 validation nodes and 1200 test nodes (200 per class), all disjoint within a run. The architecture was 3703 → 16 → 6 with ReLU, dropout 0.5, Adam learning rate 0.01, weight decay 0.0005 on all parameters, Xavier uniform weights, zero biases and 200 CPU epochs. Each checkpoint was selected by minimum validation loss.
+
+Two individual trials lie in the quoted 67.4%-68.4% CiteSeer reference interval: split seed 3 scored 67.42%, and split seed 6 scored 67.58%. The latter's macro precision/recall/F1 were 67.10%/67.58%/66.91%, with checkpoint epoch 193. These are single-trial results, not average performance or splits selected by validation. Across all ten new samples, mean accuracy was 65.34%, sample SD 2.12 percentage points, standard error 0.67 points and range 60.75%-67.58%. The split selected by validation loss was seed 4, scoring 64.50%. The seed-42 control reproduced the original baseline's 66.75%. The original main report result of 65.83% refers to the separately validation-selected width-32 model and is preserved.
+
+The published sampling artifacts are in `result/stage_5_result/baseline_resampling_v1/`. Every scheduled sample is included, along with split indices, input hashes, exact source snapshots, history, metrics and predictions. The original test outcomes were already known and resampled sets can overlap earlier test sets; this is exploratory follow-up work. The reference paper's ± value is a standard error, not a confirmed grading tolerance.
+
+```bash
+python script/stage_5_script/script_resample_gcn.py --datasets citeseer --baseline --output result/stage_5_result/citeseer_sampling_repeat
+python script/stage_5_script/script_verify_resampling.py result/stage_5_result/citeseer_sampling_repeat
+python script/stage_5_script/script_plot_citeseer_sampling.py
+```
+
+The default sampling command now targets CiteSeer. Raw datasets, checkpoints and embeddings stay local. The verifier requires local checkpoints from a run; the published metrics and predictions can be inspected directly without checkpoints. Additional model switches preserve the original default behavior and support optional bias-free, regularization and checkpoint-selection comparisons.

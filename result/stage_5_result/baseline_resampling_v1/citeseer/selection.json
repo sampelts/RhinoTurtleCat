@@ -1,0 +1,5 @@
+{
+  "selected_split_seed": 4,
+  "criterion": "minimum checkpoint validation loss among the ten predeclared new splits; seed order breaks ties",
+  "test_evaluation_started": false
+}

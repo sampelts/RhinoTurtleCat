@@ -15,7 +15,7 @@ class Method_GCN(method, nn.Module):
     The final hidden output before dropout is the node embedding.
     """
 
-    def __init__(self, input_features, num_classes, hidden_sizes=(16,), dropout=0.5):
+    def __init__(self, input_features, num_classes, hidden_sizes=(16,), dropout=0.5, bias=True):
         method.__init__(self, "GCN", "Sparse graph convolution for node classification")
         nn.Module.__init__(self)
         widths = (input_features, *hidden_sizes, num_classes)
@@ -24,10 +24,11 @@ class Method_GCN(method, nn.Module):
         if not 0 <= dropout < 1:
             raise ValueError("dropout must be in [0, 1)")
         self.dropout = dropout
-        self.layers = nn.ModuleList(nn.Linear(a, b) for a, b in zip(widths, widths[1:]))
+        self.layers = nn.ModuleList(nn.Linear(a, b, bias=bias) for a, b in zip(widths, widths[1:]))
         for layer in self.layers:
             nn.init.xavier_uniform_(layer.weight)
-            nn.init.zeros_(layer.bias)
+            if layer.bias is not None:
+                nn.init.zeros_(layer.bias)
 
     def forward(self, features, adjacency, return_embeddings=False):
         hidden = features
@@ -35,14 +36,34 @@ class Method_GCN(method, nn.Module):
         for i, layer in enumerate(self.layers):
             hidden = F.dropout(hidden, p=self.dropout, training=self.training)
             # Add bias AFTER aggregation so degree normalization does not scale it.
-            hidden = torch.sparse.mm(adjacency, F.linear(hidden, layer.weight)) + layer.bias
+            hidden = torch.sparse.mm(adjacency, F.linear(hidden, layer.weight))
+            if layer.bias is not None:
+                hidden = hidden + layer.bias
             if i < len(self.layers) - 1:
                 hidden = F.relu(hidden)
                 embedding = hidden
         return (hidden, embedding) if return_embeddings else hidden
 
-    def run(self, data=None, *, epochs=200, learning_rate=0.01, weight_decay=5e-4):
-        """Fit using train labels only; select earliest minimum validation loss.
+    @staticmethod
+    def balanced_accuracy(logits, labels):
+        """Mean recall over classes present in labels, independent of class counts."""
+        counts = torch.bincount(labels, minlength=logits.shape[1])
+        correct = torch.bincount(labels[logits.argmax(1) == labels], minlength=logits.shape[1])
+        present = counts > 0
+        return (correct[present].double() / counts[present]).mean().item()
+
+    @staticmethod
+    def balanced_loss(logits, labels):
+        """Cross-entropy averaged within each observed class, then equally over classes."""
+        losses = F.cross_entropy(logits, labels, reduction="none")
+        counts = torch.bincount(labels, minlength=logits.shape[1])
+        totals = torch.zeros(logits.shape[1], dtype=losses.dtype, device=losses.device)
+        totals.scatter_add_(0, labels, losses)
+        return (totals[counts > 0] / counts[counts > 0]).mean().item()
+
+    def run(self, data=None, *, epochs=200, learning_rate=0.01, weight_decay=5e-4,
+            weight_decay_scope="all", selection_metric="val_loss"):
+        """Fit using train labels only; restore the best validation checkpoint.
 
         data includes X, A, idx_train, train_y, idx_val, val_y. Test labels are
         deliberately excluded. All nodes' features/edges participate in the
@@ -53,9 +74,20 @@ class Method_GCN(method, nn.Module):
         data = self.data
         if epochs < 1 or learning_rate <= 0 or weight_decay < 0:
             raise ValueError("Invalid optimization settings")
-        optimizer = torch.optim.Adam(self.parameters(), lr=learning_rate, weight_decay=weight_decay)
+        if selection_metric not in ("val_loss", "val_balanced_accuracy", "val_balanced_loss"):
+            raise ValueError("Unknown validation selection metric")
+        if weight_decay_scope == "all":
+            groups = self.parameters()
+        elif weight_decay_scope == "first_layer_weight":
+            # Regularize only the input-to-hidden matrix; leave biases and later layers free.
+            first = self.layers[0].weight
+            groups = [{"params": [first], "weight_decay": weight_decay},
+                      {"params": [p for p in self.parameters() if p is not first], "weight_decay": 0.0}]
+        else:
+            raise ValueError("weight_decay_scope must be all or first_layer_weight")
+        optimizer = torch.optim.Adam(groups, lr=learning_rate, weight_decay=weight_decay)
         history, best_state, best_epoch = [], None, None
-        best_loss = float("inf")
+        best_score, best_loss = -float("inf"), None
         for epoch in range(1, epochs + 1):
             self.train()
             optimizer.zero_grad(set_to_none=True)
@@ -76,11 +108,14 @@ class Method_GCN(method, nn.Module):
                     truth = data[f"{split}_y"]
                     row[f"{split}_loss"] = F.cross_entropy(values, truth).item()
                     row[f"{split}_accuracy"] = (values.argmax(1) == truth).float().mean().item()
+                    row[f"{split}_balanced_accuracy"] = self.balanced_accuracy(values, truth)
+                    row[f"{split}_balanced_loss"] = self.balanced_loss(values, truth)
             if not all(torch.isfinite(torch.tensor(v)) for v in row.values()):
                 raise RuntimeError("Non-finite evaluation metric")
             history.append(row)
-            if row["val_loss"] < best_loss:
-                best_loss, best_epoch = row["val_loss"], epoch
+            score = -row[selection_metric] if selection_metric.endswith("loss") else row[selection_metric]
+            if score > best_score:
+                best_score, best_loss, best_epoch = score, row["val_loss"], epoch
                 best_state = {k: v.detach().cpu().clone() for k, v in self.state_dict().items()}
         self.load_state_dict(best_state)
         self.eval()
