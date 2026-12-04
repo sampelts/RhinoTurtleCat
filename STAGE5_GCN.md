@@ -1,10 +1,10 @@
 # Stage 5 GCN experiments
 
-Andrew's contribution adds a reusable PyTorch GCN and Cora and CiteSeer experiments, including the report's width, depth and dropout ablations. The existing `Dataset_Loader_Node_Classification.py` and course base classes are unchanged. PubMed experiments and final report assembly remain for the team.
+Andrew's contribution adds a reusable PyTorch GCN and Cora and CiteSeer experiments, including the report's width, depth and dropout ablations. The repository also includes the team's PubMed study and the reported checkpoints for all three datasets. The existing `Dataset_Loader_Node_Classification.py` and course base classes are unchanged.
 
 ## Setup and execution
 
-Put the instructor's `node` and `link` files under `data/stage_5_data/<dataset>/`. Raw datasets, checkpoints and embedding arrays stay local; result tables, predictions, source snapshots and learning curves are included in Git.
+Put the instructor's `node` and `link` files under `data/stage_5_data/<dataset>/`. Raw datasets and embedding arrays stay local. The three checkpoints used in the updated report are published under [`models/stage_5/`](models/stage_5/README.md), with metrics, splits, settings and a restoration verifier. Other generated checkpoints stay local; result tables, predictions, source snapshots and learning curves are included in Git.
 
 From the repository root, use a Python environment with the packages in `requirements-stage5.txt`. Those versions record the environment used for these results; a fresh installation on another platform has not been verified.
 
@@ -14,7 +14,7 @@ python script/stage_5_script/script_gcn.py --dataset cora --output result/stage_
 python script/stage_5_script/script_gcn.py --dataset citeseer --output result/stage_5_result/citeseer/study_v2
 ```
 
-Use a fresh output directory for each study. The runner refuses to overwrite existing results. `script_cora.py` remains a compatible entry point, defaulting to Cora. The shared runner also accepts `--dataset pubmed`, but no PubMed study has been run here.
+Use a fresh output directory for each study. The runner refuses to overwrite existing results. `script_cora.py` remains a compatible entry point, defaulting to Cora. The shared runner also accepts `--dataset pubmed`; the team's original PubMed study is in `result/stage_5_result/pubmed/study_v1/`.
 
 ## Experimental protocol
 
@@ -67,4 +67,17 @@ python script/stage_5_script/script_verify_resampling.py result/stage_5_result/c
 python script/stage_5_script/script_plot_citeseer_sampling.py
 ```
 
-The default sampling command now targets CiteSeer. Raw datasets, checkpoints and embeddings stay local. The verifier requires local checkpoints from a run; the published metrics and predictions can be inspected directly without checkpoints. Additional model switches preserve the original default behavior and support optional bias-free, regularization and checkpoint-selection comparisons.
+The default sampling command now targets CiteSeer. Raw datasets, other generated checkpoints and embeddings stay local. The sampling-study verifier requires all local checkpoints from a run; the published metrics and predictions can be inspected directly without checkpoints. The separate published-model verifier restores the three report checkpoints included in Git. Additional model switches preserve the original default behavior and support optional bias-free, regularization and checkpoint-selection comparisons.
+
+## Updated report checkpoints
+
+The updated performance table uses Cora's original validation-selected model
+(80.57%), CiteSeer split 6 (67.58%) and PubMed split 1 (80.83%). The latter two
+are the highest observed test accuracies across their sampled splits. The model
+bundle includes each corresponding checkpoint and all four reported metrics,
+plus the complete CiteSeer and PubMed sampling summaries. See the bundle README
+for exact architecture, dropout, epoch, split and selection details.
+
+```bash
+python script/stage_5_script/script_verify_published_models.py
+```

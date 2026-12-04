@@ -1,0 +1,23 @@
+{
+  "hidden_sizes": [
+    16
+  ],
+  "dropout": 0.0,
+  "dataset": "pubmed",
+  "nodes": 19717,
+  "features": 500,
+  "classes": [
+    "0",
+    "1",
+    "2"
+  ],
+  "split_sizes_per_class": {
+    "train_per_class": 20,
+    "test_per_class": 200
+  },
+  "validation_size": 500,
+  "data_sha256": {
+    "node": "971f5ca73b7c1b514856fc770f66d4af884edfa5ec1c157acdc1cee19ab9f8f1",
+    "link": "bc562730d6a8f0ac852a99477554874c7cb9debe5ff7045c8a88ce93cc0d447f"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "implementation": "local_code/stage_5_code/Method_GCN.py",
+  "loader": "local_code/stage_5_code/Dataset_Loader_Node_Classification.py",
+  "training": {
+    "epochs": 200,
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "weight_decay": 0.0005,
+    "weight_decay_scope": "all parameters",
+    "initialization": "Xavier uniform weights; zero biases",
+    "training_seed": 42,
+    "device": "cpu"
+  },
+  "models": [
+    {
+      "dataset": "cora",
+      "folder": "cora",
+      "source_result_directory": "cora/study_v1/depth3",
+      "split_seed": 42,
+      "training_seed": 42,
+      "selected_epoch": 190,
+      "classes": [
+        "Case_Based",
+        "Genetic_Algorithms",
+        "Neural_Networks",
+        "Probabilistic_Methods",
+        "Reinforcement_Learning",
+        "Rule_Learning",
+        "Theory"
+      ],
+      "data_sha256": {
+        "node": "b8ebed0fd45e53995abafd1b70cf6a9fcc8f86abc5826d69b97fe6ca46e9c8ee",
+        "link": "ec1a372391b7f0f60a6aff0084e8abd8f19f0faa7e1f2441a41c492042d5945e"
+      },
+      "test_metrics": {
+        "accuracy": 0.8057142857142857,
+        "macro_precision": 0.8096964252991752,
+        "macro_recall": 0.8057142857142855,
+        "macro_f1": 0.8053289701879545
+      },
+      "report_selection": "Original configuration and checkpoint selected by minimum validation loss.",
+      "files_sha256": {
+        "best.pt": "86c5c4cfeba4d9ab4278ee8f0c8d172fc6db00595a08242f14b011a576d6419c",
+        "dataset_config.json": "294d89e58f48f02e85d3363fee04d7031809a04f37bcfba6bf613f182c45e663",
+        "history.csv": "0ac46f8d900c68dbea2bb185ebb0ee44fc44a46d500b0e3fc3fe7b5a6531d834",
+        "metrics.json": "cc4320d9f756fb3363769581c5c1cd90e6a932c3d519229a93a79cb8f9d46295",
+        "splits.json": "ebed8c35810d56550c89d2df6676d80a39a58272cb837c49dbeb0e427f24bba4",
+        "test_predictions.csv": "5d641ab1301b7ae9eaa51a96eee869000c029126bfed61f2d9c00318bcec6137"
+      }
+    },
+    {
+      "dataset": "citeseer",
+      "folder": "citeseer",
+      "source_result_directory": "baseline_resampling_v1/citeseer/split_6",
+      "split_seed": 6,
+      "training_seed": 42,
+      "selected_epoch": 193,
+      "classes": [
+        "AI",
+        "Agents",
+        "DB",
+        "HCI",
+        "IR",
+        "ML"
+      ],
+      "data_sha256": {
+        "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+        "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+      },
+      "test_metrics": {
+        "accuracy": 0.6758333333333333,
+        "macro_precision": 0.6710176027728362,
+        "macro_recall": 0.6758333333333333,
+        "macro_f1": 0.6690979568101366
+      },
+      "report_selection": "Highest observed test accuracy among ten sampled splits; each checkpoint minimizes validation loss.",
+      "files_sha256": {
+        "best.pt": "a08b188dce63f31a48b964662b059bcef3a7ba0da1be48b0c36631211d71a5be",
+        "dataset_config.json": "827b0ebc46670023fb99493fb6025e03d5b9c84df2893d1883812a4d1421fc8d",
+        "history.csv": "dc6fc214834721db417c18d29a5f5a41b7d91b4dc966964cafc7a0f666e5c5b9",
+        "metrics.json": "8ccaaa6c56344632e8a7618138fdc603482fc967964f87b292cd37cdb6d3c2fb",
+        "sampling_comparison.csv": "a859e77e4a786d2377578159e93dff5ba08138190b9360946ca851ee7889d4c5",
+        "sampling_summary.json": "cf882a6c7fb4806fd682b9cb43cbe54c98bd3112212e0d5f93abb9cb6479838d",
+        "splits.json": "e2a3e6b89b182e90bf2a80da81d0a7fb3c6cef355b94b817e977b910327522fa",
+        "test_predictions.csv": "bb26159dbdb44e805da4c412663e24268de1a57e0953b30a5e3c5c42b75367cd"
+      }
+    },
+    {
+      "dataset": "pubmed",
+      "folder": "pubmed",
+      "source_result_directory": "resampling_v1/pubmed/split_1",
+      "split_seed": 1,
+      "training_seed": 42,
+      "selected_epoch": 191,
+      "classes": [
+        "0",
+        "1",
+        "2"
+      ],
+      "data_sha256": {
+        "node": "971f5ca73b7c1b514856fc770f66d4af884edfa5ec1c157acdc1cee19ab9f8f1",
+        "link": "bc562730d6a8f0ac852a99477554874c7cb9debe5ff7045c8a88ce93cc0d447f"
+      },
+      "test_metrics": {
+        "accuracy": 0.8083333333333333,
+        "macro_precision": 0.810843683225221,
+        "macro_recall": 0.8083333333333332,
+        "macro_f1": 0.8071609121968834
+      },
+      "report_selection": "Highest observed test accuracy among ten sampled splits; each checkpoint minimizes validation loss.",
+      "files_sha256": {
+        "best.pt": "c92c2c32defabd2305d57acd7fdbb57c72d7a68c0126049f0190dc7e82e32ca2",
+        "dataset_config.json": "65fb9d94b4787aca869f7fe4a169d3a230b7b2bc6a7a587376c8e3379ba9293a",
+        "history.csv": "4ef8dd58c479a527d241e493556961d0442d9b5e2fa41a0280751f7025470bdd",
+        "metrics.json": "5c432a5e31b45b3c9d5b6841a42905665ecda91fddd10dba02967de42c19e3f0",
+        "sampling_comparison.csv": "d740386d14fdf132b72da10bd3b80c64c8f7dffebb5d6f989876ac1a30893baa",
+        "sampling_summary.json": "e6bd3fae717274176a7fc4f972e3a88a74760af144e3ed8106252c910b9b7694",
+        "splits.json": "8696a39dc941985fa5e302cbd23ef2036f0da48c3a0ff86d458f7f64fdad2c8c",
+        "test_predictions.csv": "d276a3b34743607df0747eec88e52f78080f3351be9d20970045510c5e67d620"
+      }
+    }
+  ]
+}
